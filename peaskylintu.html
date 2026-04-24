@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peäskylintu, päivälintu — Inkeri Kurkilahti</title>
+  <meta name="description" content="Peäskylintu, päivälintu — multidisciplinary work in development by Inkeri Kurkilahti. Karelian world creation myths, runosinging, butoh, somatic practice. 2024–">
+  <meta name="keywords" content="Inkeri Kurkilahti, Peäskylintu, päivälintu, runolaulu, Karelian tradition, butoh, somatic practice, world creation myth, Finnish performance art">
+  <link rel="canonical" href="https://inkerikurkilahti.com/peaskylintu.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Peäskylintu, päivälintu",
+    "alternateName": "Swallow-bird, day-bird",
+    "creator": { "@type": "Person", "name": "Inkeri Kurkilahti" },
+    "dateCreated": "2024",
+    "description": "Multidisciplinary work in development. Drawing from Karelian world creation myths, runosinging, butoh, somatic inquiry, and music composition."
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Courier+Prime:wght@400;700&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:    #f0e8d8;
+      --bg2:   #e8dcc8;
+      --text:  #3a2a18;
+      --dim:   #8a7055;
+      --okra:  #9a6818;
+      --okra2: #c08830;
+      --line:  rgba(154,104,24,0.18);
+      --cream: #1a1008;
+      --bone:  #2c1e0e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 300px 300px;
+      mix-blend-mode: multiply;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    a { color: var(--okra); text-decoration: none; transition: opacity 0.25s; }
+    a:hover { opacity: 0.65; }
+
+    .r {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .r.visible { opacity: 1; transform: translateY(0); }
+
+    .diamonds {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      justify-content: center;
+      padding: 2.5rem 0;
+    }
+    .diamonds span {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border: 1px solid var(--okra);
+      transform: rotate(45deg);
+      opacity: 0.55;
+    }
+    .diamonds span:nth-child(2) { opacity: 0.85; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(240,232,216,0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+    }
+    .nav-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+    .nav-back {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .nav-back:hover { color: var(--okra); opacity: 1; }
+
+    /* ── TITLE SECTION ── */
+    .title-section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 7rem 2rem 4rem;
+    }
+
+    .work-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.48rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 2rem;
+    }
+    .pulse {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--okra2);
+      animation: pulse 2.5s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    .work-title-main {
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-style: italic;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .work-title-sub {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 2.5rem;
+    }
+    .work-disciplines {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.46rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      opacity: 0.7;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+    }
+
+    .work-text p {
+      margin-bottom: 1.4rem;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text);
+    }
+    .work-text p:last-child { margin-bottom: 0; }
+
+    /* ── IMAGE ── */
+    .image-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .image-section img {
+      width: 100%;
+      max-height: 75vh;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: sepia(0.08) brightness(0.95);
+    }
+
+    /* ── DRAWS FROM ── */
+    .draws-section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+    .draws-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 1.5rem;
+    }
+    .draws-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .draws-list li {
+      border-bottom: 1px solid var(--line);
+      padding: 0.75rem 0;
+      font-family: 'Crimson Text', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--dim);
+    }
+
+    /* ── FRAGMENT ── */
+    .fragment-section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 6rem;
+    }
+    .fragment-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.46rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+      opacity: 0.6;
+      margin-bottom: 1.5rem;
+    }
+    .fragment-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 300;
+      color: var(--bone);
+      line-height: 1.5;
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--okra);
+    }
+    .fragment-text em {
+      display: block;
+      font-style: italic;
+      opacity: 0.55;
+      font-size: 0.8em;
+    }
+
+    /* ── WORK NAVIGATION ── */
+    .work-nav {
+      border-top: 1px solid var(--line);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+    }
+    .work-nav-link {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: color 0.2s;
+    }
+    .work-nav-link:hover { color: var(--okra); opacity: 1; }
+    .work-nav-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--cream);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--line);
+      padding: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.2rem;
+      color: var(--cream);
+    }
+    .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .footer-links a {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.48rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .footer-copy {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.45rem;
+      letter-spacing: 0.2em;
+      color: var(--dim);
+      opacity: 0.5;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .title-section { padding: 5rem 1.5rem 3rem; }
+      .content, .draws-section, .fragment-section, .image-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-name">Inkeri Kurkilahti</a>
+  <a href="index.html" class="nav-back">← All works</a>
+</nav>
+
+<!-- TITLE -->
+<div class="title-section">
+  <div class="work-status r">
+    <span class="pulse"></span>
+    Work in development — 2024–
+  </div>
+  <h1 class="work-title-main r">Peäskylintu,<br>päivälintu</h1>
+  <p class="work-title-sub r">Swallow-bird, day-bird</p>
+  <p class="work-disciplines r">Multidisciplinary work &nbsp;·&nbsp; Runolaulu &nbsp;·&nbsp; Butoh &nbsp;·&nbsp; Somatic practice</p>
+</div>
+
+<!-- TEXT -->
+<div class="content">
+  <div class="work-text r">
+    <p>A runosong that reaches toward the world's beginning.</p>
+    <p>Peäskylintu, päivälintu draws from the world creation myths of Karelian oral tradition. The work moves in that space where voice, body, and myth are not yet separate.</p>
+    <p>At the centre is a melody that emerged through somatic practice — not composed so much as found. It carries the logic of runosinging: oral, embodied, transmitted through presence rather than notation.</p>
+  </div>
+</div>
+
+<!-- IMAGE -->
+<div class="diamonds r"><span></span><span></span><span></span></div>
+
+<div class="image-section r">
+  <img
+    src="images/inkeri-kurkilahti-peaskylintu-paivalintu-2025.jpg"
+    alt="Peäskylintu, päivälintu — multidisciplinary work in development by Inkeri Kurkilahti"
+    loading="lazy"
+    width="1800" height="1200"
+  >
+</div>
+
+<!-- DRAWS FROM -->
+<div class="diamonds r"><span></span><span></span><span></span></div>
+
+<section class="draws-section r">
+  <p class="draws-label">The work draws from</p>
+  <ul class="draws-list">
+    <li>Karelian world creation myths</li>
+    <li>butoh</li>
+    <li>somatic inquiry</li>
+    <li>music composition</li>
+    <li>ritual art</li>
+    <li>embroidery as composition method</li>
+  </ul>
+</section>
+
+<!-- FRAGMENT -->
+<div class="diamonds r"><span></span><span></span><span></span></div>
+
+<section class="fragment-section r">
+  <p class="fragment-label">fragment · runolaulu</p>
+  <div class="fragment-text">
+    Peäskylintu, päivälintu<br>
+    <em>yölintu lepakkolintu</em>
+  </div>
+</section>
+
+<!-- SISTER WORK -->
+<div class="content r" style="padding-top: 0; padding-bottom: 5rem;">
+  <p style="font-family: 'Courier Prime', monospace; font-size: 0.46rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--dim); opacity: 0.6; margin-bottom: 1rem;">Sister work</p>
+  <p style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 300; font-size: 1.4rem; color: var(--cream); margin-bottom: 0.6rem;">Šotkalintu</p>
+  <p style="font-size: 0.95rem; color: var(--dim); line-height: 1.8;">A work emerging from the northern Karelian world creation myths. In development.</p>
+</div>
+
+<!-- WORK NAVIGATION -->
+<div class="work-nav r">
+  <a href="blue-colour-of-healing.html" class="work-nav-link">
+    ← <span class="work-nav-title">Blue is the Colour of Healing</span>
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Inkeri Kurkilahti</span>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="contact.html">Contact</a>
+    <a href="https://soundcloud.com/inkerikurkilahti" target="_blank" rel="noopener">Soundcloud</a>
+    <a href="https://substack.com/@inkerikurkilahti" target="_blank" rel="noopener">Substack</a>
+    <a href="https://rohtopolku.fi" target="_blank" rel="noopener">Rohtopolku</a>
+  </nav>
+  <span class="footer-copy">© Inkeri Kurkilahti 2026</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -55px 0px' });
+
+  document.querySelectorAll('.r').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

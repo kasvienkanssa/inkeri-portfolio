@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biohiilinoituus / Biochar Witchcraft — Inkeri Kurkilahti</title>
+  <meta name="description" content="Biohiilinoituus — Biochar Witchcraft. Site-specific ritual performance series by Inkeri Kurkilahti. Working with soil, microbes, plants, touch and voice. Turku 2025.">
+  <meta name="keywords" content="Inkeri Kurkilahti, Biohiilinoituus, Biochar Witchcraft, ritual performance, site-specific, soil, microbes, Ruissalo, Turku, Finnish performance art">
+  <link rel="canonical" href="https://inkerikurkilahti.com/biohiilinoituus.html">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Biohiilinoituus / Biochar Witchcraft",
+    "creator": { "@type": "Person", "name": "Inkeri Kurkilahti" },
+    "dateCreated": "2025",
+    "description": "Site-specific ritual performance series working with soil, microbes, plants, touch and voice.",
+    "event": [
+      { "@type": "Event", "name": "Alkuvoiman parantava puutarha", "startDate": "2025-06" },
+      { "@type": "Event", "name": "Koroisten kyläjuhlat", "startDate": "2025-06" }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Courier+Prime:wght@400;700&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:    #f0e8d8;
+      --bg2:   #e8dcc8;
+      --text:  #3a2a18;
+      --dim:   #8a7055;
+      --okra:  #9a6818;
+      --okra2: #c08830;
+      --line:  rgba(154,104,24,0.18);
+      --cream: #1a1008;
+      --bone:  #2c1e0e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 300px 300px;
+      mix-blend-mode: multiply;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    a { color: var(--okra); text-decoration: none; transition: opacity 0.25s; }
+    a:hover { opacity: 0.65; }
+
+    .r {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .r.visible { opacity: 1; transform: translateY(0); }
+
+    .diamonds {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      justify-content: center;
+      padding: 2.5rem 0;
+    }
+    .diamonds span {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border: 1px solid var(--okra);
+      transform: rotate(45deg);
+      opacity: 0.55;
+    }
+    .diamonds span:nth-child(2) { opacity: 0.85; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(240,232,216,0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+    }
+    .nav-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+    .nav-back {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .nav-back:hover { color: var(--okra); opacity: 1; }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: #1a1008;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: brightness(0.55) sepia(0.2);
+    }
+    .hero-caption {
+      position: absolute;
+      bottom: 3rem;
+      left: 3rem;
+      z-index: 2;
+    }
+    .hero-number {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: rgba(240,232,216,0.5);
+      margin-bottom: 0.8rem;
+    }
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      font-style: italic;
+      font-weight: 300;
+      color: #f0e8d8;
+      line-height: 1.05;
+      text-shadow: 0 2px 40px rgba(0,0,0,0.5);
+    }
+    .hero-title em {
+      display: block;
+      font-size: 0.45em;
+      font-style: normal;
+      font-family: 'Courier Prime', monospace;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(240,232,216,0.55);
+      margin-top: 0.6rem;
+    }
+    .hero-scroll {
+      position: absolute;
+      top: 2rem;
+      right: 2.5rem;
+      z-index: 2;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.45rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: rgba(240,232,216,0.35);
+      writing-mode: vertical-rl;
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 5rem 2rem;
+    }
+
+    .work-meta {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+    .work-meta-item {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.48rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .work-meta-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--line);
+    }
+
+    .work-text p {
+      margin-bottom: 1.4rem;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text);
+    }
+    .work-text p:last-child { margin-bottom: 0; }
+
+    .work-text .pull {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 3vw, 1.9rem);
+      font-weight: 300;
+      color: var(--bone);
+      line-height: 1.4;
+      margin: 2.5rem 0;
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--okra);
+    }
+
+    /* ── MATERIALS LIST ── */
+    .materials-section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 4rem;
+    }
+    .materials-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 1.5rem;
+    }
+    .materials-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .materials-list li {
+      border-bottom: 1px solid var(--line);
+      padding: 0.75rem 0;
+      font-family: 'Crimson Text', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--dim);
+    }
+
+    /* ── GALLERY ── */
+    .gallery-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem 2rem;
+    }
+
+    .gallery-feature {
+      width: 100%;
+      margin-bottom: 0.8rem;
+      overflow: hidden;
+    }
+    .gallery-feature img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: sepia(0.06) brightness(0.96);
+    }
+
+    /* 3-image grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .gallery-grid img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: sepia(0.06) brightness(0.96);
+      transition: filter 0.5s ease;
+    }
+    .gallery-grid img:hover { filter: sepia(0) brightness(1); }
+
+    .photo-credit {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.44rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      opacity: 0.6;
+      text-align: right;
+      margin-bottom: 4rem;
+    }
+
+    /* ── VIDEO ── */
+    .video-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+    .video-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 1.2rem;
+    }
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      background: var(--cream);
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .video-credit {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.44rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--dim);
+      opacity: 0.6;
+      margin-top: 0.8rem;
+    }
+
+    /* ── PERFORMANCE HISTORY ── */
+    .history-section {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+    }
+    .history-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 1.5rem;
+    }
+    .history-list {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .history-list li {
+      border-bottom: 1px solid var(--line);
+      padding: 1rem 0;
+      display: flex;
+      align-items: baseline;
+      gap: 2rem;
+    }
+    .h-year {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.48rem;
+      letter-spacing: 0.25em;
+      color: var(--dim);
+      flex-shrink: 0;
+      width: 3rem;
+    }
+    .h-event {
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .h-note {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--dim);
+      font-style: italic;
+    }
+
+    /* ── WORK NAVIGATION ── */
+    .work-nav {
+      border-top: 1px solid var(--line);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .work-nav-link {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      transition: color 0.2s;
+    }
+    .work-nav-link:hover { color: var(--okra); opacity: 1; }
+    .work-nav-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--cream);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--line);
+      padding: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.2rem;
+      color: var(--cream);
+    }
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.48rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .footer-copy {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.45rem;
+      letter-spacing: 0.2em;
+      color: var(--dim);
+      opacity: 0.5;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero-caption { left: 1.5rem; bottom: 2rem; }
+      .hero-scroll { display: none; }
+      .content, .materials-section, .history-section, .video-section { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .gallery-section { padding: 0 1.5rem 2rem; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-name">Inkeri Kurkilahti</a>
+  <a href="index.html" class="nav-back">← All works</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-img" id="hero-parallax">
+    <img
+      src="images/inkeri-kurkilahti-biohiilinoituus-biochar-witchcraft-turku-2025.jpg"
+      alt="Biohiilinoituus — Biochar Witchcraft ritual performance by Inkeri Kurkilahti, Turku 2025"
+      width="1800" height="2400"
+    >
+  </div>
+  <p class="hero-scroll">scroll ↓</p>
+  <div class="hero-caption">
+    <p class="hero-number r">03 · Work · 2025</p>
+    <h1 class="hero-title r">
+      Biohiilinoituus
+      <em>Biochar Witchcraft</em>
+    </h1>
+  </div>
+</section>
+
+<!-- TEXT CONTENT -->
+<div class="content">
+
+  <div class="work-meta r">
+    <span class="work-meta-item">Site-specific ritual performance series</span>
+    <span class="work-meta-sep"></span>
+    <span class="work-meta-item">2025</span>
+  </div>
+
+  <div class="work-text r">
+    <p>A series of site-specific ritual acts working with soil, microbes, plants, and touch.</p>
+
+    <p>Each iteration unfolds as a gathering in which biochar is prepared, charged, and returned to the ground. Participants work with herbal and microbial brews — nettle and comfrey ferments, rainwater, seaweed infusions — handling living materials through gesture, attention, and shared presence.</p>
+
+    <p class="pull">The work rests on the understanding that human and microbial life are inseparable.</p>
+
+    <p>Microbes gathered from forest and sea — from beneath an ancient oak in Ruissalo, from bladderwrack, seawater, and rain — enter into contact with human bodies. Through handling soil, plants, and ferments, participants become part of the same living system they tend.</p>
+
+    <p>Resonating with ancestral practices such as Nordic slash-and-burn agriculture and Amazonian terra preta, the work treats biochar as a vessel: for microbial life, memory, and intention. Rather than producing outcomes, the ritual acts cultivate conditions — slow, collective gestures of regeneration.</p>
+
+    <p>Voice is woven through the work. The gatherings draw on prayer song techniques developed through long practice — approaches to singing that do not require commitment to any particular worldview, but open the body toward attention, presence, and relation.</p>
+  </div>
+
+</div>
+
+<!-- MATERIALS -->
+<div class="diamonds r"><span></span><span></span><span></span></div>
+
+<section class="materials-section r">
+  <p class="materials-label">Materials</p>
+  <ul class="materials-list">
+    <li>biochar</li>
+    <li>nettle & comfrey ferment</li>
+    <li>rainwater</li>
+    <li>seaweed infusions</li>
+    <li>microbes from beneath an ancient oak, Ruissalo</li>
+    <li>bladderwrack, seawater</li>
+    <li>human hands</li>
+  </ul>
+</section>
+
+<!-- GALLERY -->
+<div class="diamonds r"><span></span><span></span><span></span></div>
+
+<section class="gallery-section">
+
+  <div class="gallery-feature r">
+    <img
+      src="images/inkeri-kurkilahti-biohiilinoituus-ritual-hands-soil-2025.jpg"
+      alt="Hands working with soil and biochar — Biohiilinoituus, Turku 2025"
+      loading="lazy"
+      width="1800" height="1000"
+    >
+  </div>
+
+  <div class="gallery-grid">
+    <img
+      class="r"
+      src="images/inkeri-kurkilahti-biohiilinoituus-gathering-alkuvoima-turku-2025.jpg"
+      alt="Participants gathered at Alkuvoiman parantava puutarha — Biohiilinoituus, Turku 2025"
+      loading="lazy"
+      width="900" height="1200"
+    >
+    <img
+      class="r"
+      src="images/inkeri-kurkilahti-biohiilinoituus-herbal-brew-ritual-2025.jpg"
+      alt="Herbal brew and living materials — Biohiilinoituus ritual performance 2025"
+      loading="lazy"
+      width="900" height="1200"
+    >
+    <img
+      class="r"
+      src="images/inkeri-kurkilahti-biohiilinoituus-biochar-vessel-intention-2025.jpg"
+      alt="Biochar prepared and charged with intention — Biohiilinoituus, Inkeri Kurkilahti 2025"
+      loading="lazy"
+      width="900" height="1200"
+    >
+  </div>
+
+  <p class="photo-credit r">Images: stills from video documentation by Leo Kääriäinen</p>
+
+</section>
+
+<!-- VIDEO -->
+<section class="video-section r">
+  <p class="video-label">Documentation</p>
+  <div class="video-wrap">
+    <iframe
+      src="https://www.youtube.com/embed/D_wstQnB9K0"
+      title="Biohiilinoituus — Biochar Witchcraft, Inkeri Kurkilahti 2025"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+      loading="lazy"
+    ></iframe>
+  </div>
+  <p class="video-credit">Documentation: Leo Kääriäinen &nbsp;·&nbsp; Music: <em>Heitä miulle mustat mullat</em> — Inkeri Kurkilahti</p>
+</section>
+
+<!-- PERFORMANCE HISTORY -->
+<div class="diamonds r"><span></span><span></span><span></span></div>
+
+<section class="history-section r">
+  <p class="history-label">Performance history</p>
+  <ul class="history-list">
+    <li>
+      <span class="h-year">2025</span>
+      <span class="h-event">
+        Alkuvoiman parantava puutarha · Summer
+        <span class="h-note">Funded by the City of Turku participatory budget</span>
+      </span>
+    </li>
+    <li>
+      <span class="h-year">2025</span>
+      <span class="h-event">Koroisten kyläjuhlat · Summer</span>
+    </li>
+  </ul>
+</section>
+
+<!-- WORK NAVIGATION -->
+<div class="work-nav r">
+  <a href="cut-through.html" class="work-nav-link">
+    ← <span class="work-nav-title">Cut Through</span>
+  </a>
+  <a href="tulevat-elavat-meissa.html" class="work-nav-link">
+    <span class="work-nav-title">Tulevat elävät meissä</span> →
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Inkeri Kurkilahti</span>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="contact.html">Contact</a>
+    <a href="https://soundcloud.com/inkerikurkilahti" target="_blank" rel="noopener">Soundcloud</a>
+    <a href="https://substack.com/@inkerikurkilahti" target="_blank" rel="noopener">Substack</a>
+    <a href="https://rohtopolku.fi" target="_blank" rel="noopener">Rohtopolku</a>
+  </nav>
+  <span class="footer-copy">© Inkeri Kurkilahti 2026</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -55px 0px' });
+
+  document.querySelectorAll('.r').forEach(el => observer.observe(el));
+
+  const heroImg = document.getElementById('hero-parallax');
+  window.addEventListener('scroll', () => {
+    heroImg.style.transform = `translateY(${window.scrollY * 0.3}px)`;
+  }, { passive: true });
+</script>
+
+</body>
+</html>

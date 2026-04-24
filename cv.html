@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Inkeri Kurkilahti</title>
+  <meta name="description" content="Curriculum Vitae — Inkeri Kurkilahti. Artist, performer and musician working with butoh, performance art and contemporary folk music.">
+  <link rel="canonical" href="https://inkerikurkilahti.com/cv.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Courier+Prime:wght@400;700&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:    #f0e8d8;
+      --bg2:   #e8dcc8;
+      --text:  #3a2a18;
+      --dim:   #8a7055;
+      --okra:  #9a6818;
+      --line:  rgba(154,104,24,0.18);
+      --cream: #1a1008;
+      --bone:  #2c1e0e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 300px 300px;
+      mix-blend-mode: multiply;
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    a { color: var(--okra); text-decoration: none; transition: opacity 0.25s; }
+    a:hover { opacity: 0.65; }
+
+    .r {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .r.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(240,232,216,0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+    }
+    .nav-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+    .nav-back {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .nav-back:hover { color: var(--okra); opacity: 1; }
+
+    /* ── LAYOUT ── */
+    .cv-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 7rem 2rem 8rem;
+    }
+
+    /* ── HEADER ── */
+    .cv-header {
+      margin-bottom: 5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .cv-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 1.2rem;
+    }
+    .cv-name {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-style: italic;
+      margin-bottom: 0.4rem;
+    }
+    .cv-born {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.46rem;
+      letter-spacing: 0.22em;
+      color: var(--dim);
+      margin-bottom: 1.5rem;
+    }
+    .cv-tagline {
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+      max-width: 56ch;
+    }
+
+    /* ── SECTIONS ── */
+    .cv-section {
+      margin-bottom: 4rem;
+    }
+    .cv-section-title {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 1.8rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Year heading */
+    .cv-year {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.28em;
+      color: var(--okra);
+      margin: 2rem 0 0.8rem;
+    }
+    .cv-year:first-child { margin-top: 0; }
+
+    /* Entry list */
+    .cv-list {
+      list-style: none;
+    }
+    .cv-list li {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.97rem;
+      line-height: 1.75;
+      color: var(--text);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.1rem;
+    }
+    .cv-list li:last-child { border-bottom: none; }
+
+    .cv-list .entry-title {
+      color: var(--cream);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 1rem;
+    }
+    .cv-list .entry-title em {
+      font-style: italic;
+    }
+    .cv-list .entry-meta {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.42rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    /* Training list: no year headings, just entries */
+    .cv-list.plain li {
+      display: block;
+      padding: 0.7rem 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--line);
+      padding: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.2rem;
+      color: var(--cream);
+    }
+    .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .footer-links a {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.48rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .footer-copy {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.45rem;
+      letter-spacing: 0.2em;
+      color: var(--dim);
+      opacity: 0.5;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .cv-wrap { padding: 5rem 1.5rem 6rem; }
+      footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-name">Inkeri Kurkilahti</a>
+  <a href="index.html" class="nav-back">← All works</a>
+</nav>
+
+<div class="cv-wrap">
+
+  <!-- HEADER -->
+  <div class="cv-header r">
+    <p class="cv-label">Curriculum Vitae</p>
+    <h1 class="cv-name">Inkeri Kurkilahti</h1>
+    <p class="cv-born">b. 1993</p>
+    <p class="cv-tagline">Artist, performer and musician working with butoh, performance art and contemporary folk music, with a focus on Karelian heritage, ritual practices and embodied ecology.</p>
+  </div>
+
+  <!-- TRAINING -->
+  <div class="cv-section r">
+    <p class="cv-section-title">Training, mentorship, residencies & programs (selected)</p>
+    <ul class="cv-list plain">
+      <li>The New Symposium — online residency program and mentorship for artistic research in music, .abeceda Institute (November 2025 onwards)</li>
+      <li>Dance Medium workshop — Seisaku & Yuri Nagaoka, 24h intensive (2025)</li>
+      <li>Butoh foundations — Tashi Iwaoka, weekly classes (50h+, 2024–)</li>
+      <li>Mentorship — Aino Lehtovaara, sound design (2022)</li>
+      <li>Mentorship — Gabriela Ariana, traditional healing practices & ancestral rituals (2018–2021)</li>
+      <li>Trance dance practice — Gabriela Ariana, ~50h (2019)</li>
+      <li>Butoh advanced — Ken Mai, 27h intensive (2018)</li>
+      <li>Butoh foundations — Ken Mai, 27h intensive (2017)</li>
+      <li>Butoh laboratory — Osku Leinonen, 50h intensive (2017)</li>
+      <li>Additional workshops in butoh, ancestral practices, Karelian culture & language, somatic practices, contact improvisation, Playback Theatre, musical improvisation, composition, folk music & traditions</li>
+    </ul>
+  </div>
+
+  <!-- PERFORMANCES -->
+  <div class="cv-section r">
+    <p class="cv-section-title">Performances & Artistic Work (selected)</p>
+
+    <p class="cv-year">2026</p>
+    <ul class="cv-list">
+      <li>
+        <span class="entry-title"><em>Cut Through</em> — performance</span>
+        <span class="entry-meta">KÄÄNNE Festival</span>
+      </li>
+    </ul>
+
+    <p class="cv-year">2025</p>
+    <ul class="cv-list">
+      <li>
+        <span class="entry-title"><em>Kekritär</em> — butoh performance</span>
+        <span class="entry-meta">Turku University Botanical Garden</span>
+      </li>
+      <li>
+        <span class="entry-title">Venusmusic Choir — vocal performance directed by Mareike Dobewall</span>
+        <span class="entry-meta">ABOAGORA Symposium</span>
+      </li>
+      <li>
+        <span class="entry-title"><em>The Rivers Chasing Us</em> — performance by Gaëtan Rusquet</span>
+        <span class="entry-meta">New Performance Turku Biennale</span>
+      </li>
+      <li>
+        <span class="entry-title"><em>Biohiilinoituus / Biochar Witchcraft</em> — environmental art & participatory performance</span>
+        <span class="entry-meta">Koroisten Kyläjuhlat</span>
+      </li>
+      <li>
+        <span class="entry-title"><em>Biohiilinoituus / Biochar Witchcraft</em> — environmental art & participatory performance</span>
+        <span class="entry-meta">Parantava puutarha / Alkuvoima</span>
+      </li>
+      <li>
+        <span class="entry-title"><em>The Onion Eater</em> — performance</span>
+        <span class="entry-meta">SATO Ritual Arts Gathering</span>
+      </li>
+      <li>
+        <span class="entry-title"><em>The Ancestral Tree</em> — butoh performance</span>
+        <span class="entry-meta">KOKKO Ritual Arts Gathering</span>
+      </li>
+    </ul>
+
+    <p class="cv-year">2024</p>
+    <ul class="cv-list">
+      <li>
+        <span class="entry-title"><em>Tulevat elävät meissä / The Living to Come Within Us</em> — participatory performance</span>
+        <span class="entry-meta">Olohuone306 Urban Art Festival</span>
+      </li>
+      <li>
+        <span class="entry-title"><em>Ahmaliina</em> — performance</span>
+        <span class="entry-meta">Ritual of Ö</span>
+      </li>
+    </ul>
+
+    <p class="cv-year">2023</p>
+    <ul class="cv-list">
+      <li>
+        <span class="entry-title"><em>Kekri Ritual</em> — participatory performance</span>
+        <span class="entry-meta">Rauhanlinna</span>
+      </li>
+    </ul>
+
+    <p class="cv-year">2022</p>
+    <ul class="cv-list">
+      <li>
+        <span class="entry-title"><em>Karjalaine Iäni</em> — short film by Anne Kalliola & working group</span>
+        <span class="entry-meta">Composer, singer</span>
+      </li>
+      <li>
+        <span class="entry-title"><em>Sodan kuvaus</em> (traditional runosong / Ika Anni)</span>
+        <span class="entry-meta">Composer & performer</span>
+      </li>
+      <li>
+        <span class="entry-title"><em>Ikävän maa</em> — theatre production by Vilja Lehtonen & Sara Koiranen</span>
+        <span class="entry-meta">Composer, assistant sound designer</span>
+      </li>
+      <li>
+        <span class="entry-title">Untitled — butoh performance</span>
+        <span class="entry-meta">Mustionkatu midsummer gathering</span>
+      </li>
+      <li>
+        <span class="entry-title"><em>Kekritär</em> — butoh performance</span>
+        <span class="entry-meta">Morbacka</span>
+      </li>
+    </ul>
+
+    <p class="cv-year">2019</p>
+    <ul class="cv-list">
+      <li>
+        <span class="entry-title"><em>Tuonenmarja</em> — butoh solo</span>
+        <span class="entry-meta">Turku Night of the Arts</span>
+      </li>
+    </ul>
+
+    <p class="cv-year">2017</p>
+    <ul class="cv-list">
+      <li>
+        <span class="entry-title"><em>Diurnal Animal / Päiväeläin</em> — butoh performance by Osku Leinonen & MO-Teatteri</span>
+        <span class="entry-meta">Galleria Rajatila</span>
+      </li>
+      <li>
+        <span class="entry-title"><em>Keko</em> — butoh performance by Osku Leinonen & MO-Teatteri</span>
+        <span class="entry-meta">Taidetila Pelto</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="cv-section r">
+    <p class="cv-section-title">Music (selected)</p>
+
+    <p class="cv-year">As singer, songwriter & composer</p>
+    <ul class="cv-list plain">
+      <li>Inkeri Syväinkerä — solo singer-songwriter, contemporary folk (2022–)</li>
+      <li>Karjalaine Iäni — runo singing for a short film (2022)</li>
+      <li>Ikävän maa — composer & assistant sound designer (2022)</li>
+      <li>Käärmikkä — vocals, flute, traditional wind instruments (2019–2021)</li>
+      <li>Piispa Henrikin Surmavirsi — vocals, traditional wind instruments (2018–2019)</li>
+      <li>Nikola Sakko — singer-songwriter and translation project (2015–2017). Related to the publication of <em>Anarkistisia työväenlauluja / Anarchist Working-Class Folk Songs</em> (Kolera Kustannus, 2016)</li>
+    </ul>
+
+    <p class="cv-year">As musician</p>
+    <ul class="cv-list plain">
+      <li>Bhajan Ensemble — devotional music, vocals & flute (2017–2021)</li>
+      <li>Juudas Iskariotin Suudelma — Progressive World Music, flute (2018–2020)</li>
+      <li>Sheliak — world music, flute (2017–2020)</li>
+    </ul>
+
+    <p class="cv-year">Selected concerts</p>
+    <ul class="cv-list">
+      <li>
+        <span class="entry-title">Inkeri Syväinkerä</span>
+        <span class="entry-meta">Alkufest 2024</span>
+      </li>
+      <li>
+        <span class="entry-title">Käärmikkä</span>
+        <span class="entry-meta">Kekrijuhla, Tehdas108 · 2021</span>
+      </li>
+      <li>
+        <span class="entry-title">Käärmikkä</span>
+        <span class="entry-meta">Kaustinen Folk Music Festival · 2021</span>
+      </li>
+      <li>
+        <span class="entry-title">Käärmikkä</span>
+        <span class="entry-meta">Turku Cathedral · 2020</span>
+      </li>
+      <li>
+        <span class="entry-title">Nikola Sakko — anarchist working-class folk songs</span>
+        <span class="entry-meta">KUMINA-festivaali · TAL · Helsingin varjokirjamessut · PUNX FOR SEITAN · 2015–2016</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- PUBLICATIONS -->
+  <div class="cv-section r">
+    <p class="cv-section-title">Publications & Exhibitions</p>
+    <ul class="cv-list plain">
+      <li>Group exhibition, Galleria Alkuvoima (2022)</li>
+      <li>EP: <em>Käärmikkä – Suvet Ulvoot suon perällä</em> (Art Safari Records, 2021)</li>
+      <li>Songbook: <em>Anarkistisia työväenlauluja / Anarchist Working-Class Folk Songs</em> (Kolera Kustannus, 2016)</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Inkeri Kurkilahti</span>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="contact.html">Contact</a>
+    <a href="https://soundcloud.com/inkerikurkilahti" target="_blank" rel="noopener">Soundcloud</a>
+    <a href="https://substack.com/@inkerikurkilahti" target="_blank" rel="noopener">Substack</a>
+    <a href="https://rohtopolku.fi" target="_blank" rel="noopener">Rohtopolku</a>
+  </nav>
+  <span class="footer-copy">© Inkeri Kurkilahti 2026</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -55px 0px' });
+  document.querySelectorAll('.r').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

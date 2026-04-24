@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Inkeri Kurkilahti</title>
+  <meta name="description" content="About Inkeri Kurkilahti — ritual artist and butoh practitioner working with voice, sound and embodied practice. Karelian heritage, runosinging, performance art.">
+  <link rel="canonical" href="https://inkerikurkilahti.com/bio.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Courier+Prime:wght@400;700&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:    #f0e8d8;
+      --bg2:   #e8dcc8;
+      --text:  #3a2a18;
+      --dim:   #8a7055;
+      --okra:  #9a6818;
+      --line:  rgba(154,104,24,0.18);
+      --cream: #1a1008;
+      --bone:  #2c1e0e;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 19px;
+      line-height: 1.85;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 300px 300px;
+      mix-blend-mode: multiply;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    a { color: var(--okra); text-decoration: none; transition: opacity 0.25s; }
+    a:hover { opacity: 0.65; }
+
+    .r {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .r.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(240,232,216,0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+    }
+    .nav-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 300;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+    }
+    .nav-back {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .nav-back:hover { color: var(--okra); opacity: 1; }
+
+    /* ── LAYOUT ── */
+    .bio-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 7rem 2rem 8rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    /* ── IMAGE COLUMN ── */
+    .bio-image {
+      position: sticky;
+      top: 6rem;
+    }
+    .bio-image img {
+      width: 100%;
+      display: block;
+      filter: sepia(0.08) brightness(0.96);
+    }
+    .bio-image-credit {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.42rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dim);
+      opacity: 0.55;
+      margin-top: 0.7rem;
+      text-align: right;
+    }
+
+    /* ── TEXT COLUMN ── */
+    .bio-text-col {}
+
+    .bio-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-style: italic;
+      margin-bottom: 3rem;
+    }
+
+    .bio-text p {
+      font-size: 1.05rem;
+      line-height: 1.95;
+      color: var(--text);
+      margin-bottom: 1.6rem;
+    }
+    .bio-text p:last-of-type {
+      margin-bottom: 3rem;
+    }
+    .bio-text em {
+      font-style: italic;
+      color: var(--bone);
+    }
+
+    /* ── LINKS ── */
+    .bio-links {
+      border-top: 1px solid var(--line);
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .bio-link {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.5rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: color 0.2s;
+    }
+    .bio-link:hover { color: var(--okra); opacity: 1; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg2);
+      border-top: 1px solid var(--line);
+      padding: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.2rem;
+      color: var(--cream);
+    }
+    .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .footer-links a {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.48rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .footer-copy {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.45rem;
+      letter-spacing: 0.2em;
+      color: var(--dim);
+      opacity: 0.5;
+    }
+
+    @media (max-width: 900px) {
+      .bio-wrap {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding: 5rem 1.5rem 6rem;
+      }
+      .bio-image { position: static; }
+    }
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-name">Inkeri Kurkilahti</a>
+  <a href="index.html" class="nav-back">← All works</a>
+</nav>
+
+<div class="bio-wrap">
+
+  <!-- IMAGE -->
+  <div class="bio-image r">
+    <img
+      src="images/inkeri-kurkilahti-portrait-bio.jpg"
+      alt="Inkeri Kurkilahti — ritual artist and butoh practitioner"
+      width="1344" height="896"
+    >
+    <p class="bio-image-credit">Photography: Anne Kalliola</p>
+  </div>
+
+  <!-- TEXT -->
+  <div class="bio-text-col">
+    <p class="bio-label r">About</p>
+    <h1 class="r">Inkeri Kurkilahti</h1>
+
+    <div class="bio-text r">
+      <p>Inkeri Kurkilahti is a ritual artist and butoh practitioner working with voice, sound and embodied practice. Her work moves between ritual art, folk tradition-based new music, and contemporary performance art.</p>
+
+      <p>Her path has unfolded through long-term mentorships and lived practice rather than formal education — learned from folk musicians, ritualists, healers and butoh artists, grounded in embodied transmission and oral tradition.</p>
+
+      <p>She understands performance not as a fixed event, but as something that continues to live in the people it comes into contact with. In her work, traditional myths, runosongs and crafts serve as protection and strength in times of fragmentation and rootlessness.</p>
+
+      <p>She works by the folk principle: the viable ones stay and are passed on. The melodies, visions and ideas full of life will return on their own — this is how myths and songs have survived across generations, and how she composes.</p>
+
+      <p>There are things that cannot be generated by machines, such as embodied feeling and knowing. This is the protection in this era.</p>
+
+      <p><em>Any being embodying its own true nature is her greatest muse.</em></p>
+    </div>
+
+    <div class="bio-links r">
+      <a href="cv.html" class="bio-link">Curriculum Vitae →</a>
+      <a href="https://substack.com/@inkerikurkilahti" target="_blank" rel="noopener" class="bio-link">Substack →</a>
+      <a href="contact.html" class="bio-link">Contact →</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Inkeri Kurkilahti</span>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="contact.html">Contact</a>
+    <a href="https://soundcloud.com/inkerikurkilahti" target="_blank" rel="noopener">Soundcloud</a>
+    <a href="https://substack.com/@inkerikurkilahti" target="_blank" rel="noopener">Substack</a>
+    <a href="https://rohtopolku.fi" target="_blank" rel="noopener">Rohtopolku</a>
+  </nav>
+  <span class="footer-copy">© Inkeri Kurkilahti 2026</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -55px 0px' });
+  document.querySelectorAll('.r').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
